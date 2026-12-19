@@ -85,6 +85,11 @@ window.STAKEHOLDERMAP = {
       id: "voortgang",
       tab: "Voortgang",
       intro: "Kies een planeet om de voortgang van dat onderdeel te volgen. De lijn naar de volgende planeet licht groen op zodra een planeet helemaal af is."
+    },
+    {
+      id: "prikbord",
+      tab: "Prikbord",
+      intro: "Alle taken in één overzicht: wat moet nog, waar werken we nu aan en wat is af. Elke taak heeft een eigenaar en een deadline."
     }
   ],
 

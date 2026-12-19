@@ -3504,3 +3504,28 @@ a.btn {
 .acties[hidden] {
   display: none;
 }
+
+/* ---------- Prikbord ---------- */
+.prik { max-width: 1200px; margin: 0 auto; padding: var(--s-lg) var(--s-md) var(--s-section); }
+.prik__samen { color: var(--text-2); margin: 0 0 var(--s-md); }
+.prik__kolommen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-md); align-items: start; }
+.prik__kolom { background: var(--plate); border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--s-sm); min-width: 0; }
+.prik__kolom.is-bezig { border-color: var(--bezig); }
+.prik__kolom.is-klaar { border-color: var(--af, #6cf26a); }
+.prik__kop { display: flex; justify-content: space-between; margin: 0 0 var(--s-sm); font-size: 1rem; color: var(--ice); }
+.prik__aantal { color: var(--text-2); }
+.prik__lijst { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-xs); }
+.prik__kaart { display: grid; gap: var(--s-xxs); background: var(--surface); border: 1px solid var(--line-soft); border-radius: var(--r-md); padding: var(--s-sm); }
+.prik__kaart.is-laat { border-color: var(--danger); }
+.prik__planeet { color: var(--text-3); font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.prik__titel { color: var(--text); }
+.prik__geen, .prik__deadline.is-geen { color: var(--text-3); font-size: 0.875rem; }
+.prik__deadline { font-size: 0.875rem; color: var(--text-2); }
+.prik__deadline.is-nu { color: var(--bezig); }
+.prik__deadline.is-laat { color: var(--danger); font-weight: 700; }
+.prik__leeg { color: var(--text-3); margin: 0; }
+.prik__tools { display: flex; flex-wrap: wrap; gap: var(--s-xs); margin-top: var(--s-xs); }
+.prik__veld { display: grid; gap: 2px; font-size: 0.8125rem; color: var(--text-2); }
+.prik__veld select, .prik__veld input { background: var(--space); color: var(--text); border: 1px solid var(--line); border-radius: var(--r-xs); padding: 6px 8px; font: inherit; }
+.prik__veld select:focus-visible, .prik__veld input:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+@media (max-width: 800px) { .prik__kolommen { grid-template-columns: 1fr; } }

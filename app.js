@@ -1161,6 +1161,174 @@
     });
   }
 
+  /* ---------- Prikbord: alle taken in drie kolommen, met eigenaar en deadline ---------- */
+
+  const PRIK_KOLOMMEN = [
+    { status: "open", titel: "Te doen", leeg: "Niets meer te doen." },
+    { status: "bezig", titel: "Bezig", leeg: "Er wordt nu aan niets gewerkt." },
+    { status: "klaar", titel: "Klaar", leeg: "Nog niets af." }
+  ];
+  let prikbordFout = "";
+  let prikbordBezig = false;
+
+  const kanBewerken = () => EDITOR && !!(team && team.token);
+
+  /* Deadline als tekst: de stand staat in woorden, niet alleen in kleur. */
+  function deadlineInfo(maan) {
+    if (!maan.deadline) return null;
+    const d = new Date(maan.deadline + "T00:00:00");
+    if (isNaN(d.getTime())) return null;
+    const dagen = Math.round((d - new Date(today() + "T00:00:00")) / 86400000);
+    const datum = d.toLocaleDateString("nl-NL", { day: "numeric", month: "short" });
+    if (maan.klaar) return { tekst: "Deadline " + datum, stand: "ok", dagen };
+    if (dagen < 0) return { tekst: "Te laat sinds " + datum + " (" + -dagen + (dagen === -1 ? " dag" : " dagen") + ")", stand: "laat", dagen };
+    if (dagen === 0) return { tekst: "Deadline vandaag", stand: "nu", dagen };
+    return { tekst: "Deadline " + datum + " (nog " + dagen + (dagen === 1 ? " dag" : " dagen") + ")", stand: dagen <= 3 ? "nu" : "ok", dagen };
+  }
+
+  async function wijzigPrikbordMaan(planeetId, maanId, verander, bericht, focus) {
+    prikbordBezig = true;
+    prikbordFout = "";
+    renderPrikbord();
+    try {
+      voortgang = await updateFile(
+        FILES.voortgang,
+        (current) => {
+          const next = Object.assign({}, current);
+          const item = Object.assign({}, next[planeetId]);
+          const huidige = Array.isArray(item.manen) ? item.manen : Array.isArray(item.stappen) ? item.stappen : [];
+          item.manen = huidige.map((m) => (m.id === maanId ? verander(Object.assign({}, m)) : m));
+          delete item.stappen;
+          next[planeetId] = item;
+          return next;
+        },
+        bericht
+      );
+    } catch (error) {
+      prikbordFout = errorMessage(error);
+    }
+    prikbordBezig = false;
+    renderVoortgang();
+    const doel = focus && byId("weergave-prikbord").querySelector(focus);
+    if (doel) doel.focus();
+  }
+
+  function renderPrikbord() {
+    const root = byId("weergave-prikbord");
+    if (!root) return;
+    const kaarten = [];
+    for (const planeet of onderdelen) {
+      for (const maan of planetProgress(planeet.id).manen) kaarten.push({ maan, planeet });
+    }
+    const sorteer = (a, b) => {
+      const da = a.maan.deadline || "9999-12-31";
+      const db = b.maan.deadline || "9999-12-31";
+      return da < db ? -1 : da > db ? 1 : 0;
+    };
+    const bewerk = kanBewerken();
+    const totaal = kaarten.length;
+    const klaar = kaarten.filter((k) => k.maan.klaar).length;
+    const telaat = kaarten.filter((k) => (deadlineInfo(k.maan) || {}).stand === "laat").length;
+    const zonder = kaarten.filter((k) => !k.maan.klaar && !k.maan.deadline).length;
+
+    const samenvatting = el(
+      "p",
+      { class: "prik__samen" },
+      klaar + " van " + totaal + " taken af" +
+        (telaat ? " · " + telaat + (telaat === 1 ? " taak is te laat" : " taken zijn te laat") : "") +
+        (zonder ? " · " + zonder + (zonder === 1 ? " taak heeft nog geen deadline" : " taken hebben nog geen deadline") : "")
+    );
+    const fout = prikbordFout ? el("p", { class: "formerror", role: "alert", text: prikbordFout }) : null;
+
+    const kolommen = PRIK_KOLOMMEN.map((kolom) => {
+      const lijst = kaarten.filter((k) => maanStatus(k.maan) === kolom.status).sort(sorteer);
+      const items = lijst.map(({ maan, planeet }) => {
+        const info = deadlineInfo(maan);
+        const sleutel = planeet.id + "/" + maan.id;
+        return el(
+          "li",
+          { class: "prik__kaart is-" + kolom.status + (info && info.stand === "laat" ? " is-laat" : ""), dataset: { sleutel } },
+          el("span", { class: "prik__planeet", text: planeet.naam }),
+          el("strong", { class: "prik__titel", text: maan.titel }),
+          crewEl(maan) || el("span", { class: "prik__geen", text: "Nog geen eigenaar" }),
+          info
+            ? el("span", { class: "prik__deadline is-" + info.stand, text: info.tekst })
+            : el("span", { class: "prik__deadline is-geen", text: maan.klaar ? "" : "Nog geen deadline" }),
+          bewerk
+            ? el(
+                "div",
+                { class: "prik__tools" },
+                el(
+                  "label",
+                  { class: "prik__veld" },
+                  el("span", { text: "Status" }),
+                  el(
+                    "select",
+                    { dataset: { act: "prik-status", planeet: planeet.id, maan: maan.id }, disabled: prikbordBezig },
+                    [["open", "Te doen"], ["bezig", "Bezig"], ["klaar", "Klaar"]].map(([waarde, tekst]) =>
+                      el("option", { value: waarde, text: tekst, selected: maanStatus(maan) === waarde })
+                    )
+                  )
+                ),
+                el(
+                  "label",
+                  { class: "prik__veld" },
+                  el("span", { text: "Deadline" }),
+                  el("input", {
+                    type: "date",
+                    value: maan.deadline || "",
+                    dataset: { act: "prik-deadline", planeet: planeet.id, maan: maan.id },
+                    disabled: prikbordBezig
+                  })
+                )
+              )
+            : null
+        );
+      });
+      return el(
+        "section",
+        { class: "prik__kolom is-" + kolom.status, "aria-label": kolom.titel },
+        el("h3", { class: "prik__kop" }, el("span", { text: kolom.titel }), el("span", { class: "prik__aantal", text: String(lijst.length) })),
+        items.length ? el("ul", { class: "prik__lijst" }, items) : el("p", { class: "prik__leeg", text: kolom.leeg })
+      );
+    });
+
+    root.replaceChildren(
+      el("div", { class: "prik" }, samenvatting, fout, !totaal ? el("p", { class: "prik__leeg", text: "Er zijn nog geen taken. Voeg ze toe bij Voortgang." }) : null, el("div", { class: "prik__kolommen" }, kolommen))
+    );
+  }
+
+  /* Eén luisteraar op het prikbord: status en deadline wijzigen. */
+  (function bindPrikbord() {
+    const root = byId("weergave-prikbord");
+    if (!root) return;
+    root.addEventListener("change", (event) => {
+      const veld = event.target;
+      const act = veld.dataset && veld.dataset.act;
+      if (!act || !kanBewerken()) return;
+      const { planeet, maan } = veld.dataset;
+      const selector = '[data-act="' + act + '"][data-maan="' + maan + '"]';
+      if (act === "prik-status") {
+        const status = veld.value;
+        const woord = { klaar: "afgerond", bezig: "bezig", open: "heropend" }[status];
+        wijzigPrikbordMaan(planeet, maan, (m) => metStatus(m, status), "Prikbord bijgewerkt: taak " + woord, selector);
+      } else if (act === "prik-deadline") {
+        const datum = veld.value;
+        wijzigPrikbordMaan(
+          planeet,
+          maan,
+          (m) => {
+            if (datum) m.deadline = datum;
+            else delete m.deadline;
+            return opgeruimd(m);
+          },
+          "Prikbord bijgewerkt: deadline " + (datum ? "ingesteld" : "gewist"),
+          selector
+        );
+      }
+    });
+  })();
+
   /* ---------- Plan van aanpak ---------- */
 
   function renderPlan() {
@@ -1922,6 +2090,7 @@
   function opgeruimd(maan) {
     if (!maan.bezig) delete maan.bezig;
     if (!maan.mensen || !maan.mensen.length) delete maan.mensen;
+    if (!maan.deadline) delete maan.deadline;
     return maan;
   }
 
@@ -3163,6 +3332,7 @@
   }
 
   function renderVoortgang() {
+    renderPrikbord();
     /* Is de planeet weg, bijvoorbeeld door een teamgenoot, dan staat de bezoeker weer bij de sterrenkaart. */
     if (currentPlanet && !onderdeelById.has(currentPlanet)) showGalaxy({ focus: false });
     renderGalaxy();
@@ -4068,6 +4238,7 @@
   }
 
   function renderTeamState() {
+    renderPrikbord();
     root.classList.toggle("is-team", Boolean(team));
     if (EDITOR) {
       const naam = team ? team.login || TT.teamlid : "";
@@ -4497,6 +4668,7 @@
   renderActiesSectie();
   renderMap();
   renderPlan();
+  renderPrikbord();
   renderGalaxy();
   bindDetail();
   bindDetailDocs();
