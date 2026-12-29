@@ -1,0 +1,41 @@
+/* Enquêtepagina: gebruikt de kleuren en maten uit styles.css */
+.eq-kop { display: grid; gap: var(--s-sm); justify-items: start; }
+.eq-kop h1 { font-size: 2rem; line-height: 1.1; color: var(--ice); }
+.eq-sub { color: var(--text-2); }
+
+.eq-zoek { display: grid; gap: var(--s-xs); margin-top: var(--s-xl); }
+.eq-zoek label { font-weight: 500; }
+.eq-zoek input {
+  width: 100%; min-height: 52px; padding: var(--s-xs) var(--s-md);
+  border: 1px solid var(--line-strong); border-radius: var(--r-md);
+  background: var(--surface); color: var(--text); font: inherit; font-size: 1.125rem;
+}
+.eq-voorbeelden { display: flex; flex-wrap: wrap; gap: var(--s-xs); }
+.eq-melding { color: var(--text-2); min-height: 1.55em; }
+
+.eq-filters { display: grid; gap: var(--s-sm); margin: var(--s-sm) 0 var(--s-xxl); }
+.eq-groep { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-xxs); border: 0; margin: 0; padding: 0; }
+.eq-groep legend { float: left; width: 7.5rem; padding: 0; color: var(--text-2); font-size: 0.875rem; }
+.tab[aria-pressed="true"] { border-color: var(--ice); background: var(--ice); color: #06101f; }
+
+h2 { font-size: 1.25rem; line-height: 1.25; color: var(--ice); }
+.eq-let-op { margin-top: var(--s-xs); color: var(--bezig); }
+
+.eq-tegels { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--s-sm); margin: var(--s-md) 0 var(--s-xxl); }
+.eq-tegel { padding: var(--s-md); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--plate); }
+.eq-tegel dt { color: var(--text-2); font-size: 0.875rem; }
+.eq-tegel dd { margin-top: var(--s-xxs); font-size: 1.5rem; font-weight: 600; line-height: 1.2; color: var(--amber); }
+.eq-tegel small { display: block; margin-top: var(--s-xxs); font-size: 0.8125rem; font-weight: 400; color: var(--text-3); }
+
+.eq-kaarten { columns: 2 420px; column-gap: var(--s-md); }
+.eq-kaart { break-inside: avoid; margin-bottom: var(--s-md); padding: var(--s-lg); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--plate); }
+.eq-kaart h3 { font-size: 1rem; line-height: 1.4; font-weight: 500; }
+.eq-aantal { margin: var(--s-xxs) 0 var(--s-sm); color: var(--text-3); font-size: 0.8125rem; }
+.eq-rij { margin-top: var(--s-xs); font-size: 0.875rem; }
+.eq-rij__tekst { display: flex; justify-content: space-between; gap: var(--s-sm); }
+.eq-rij__tekst span:last-child { white-space: nowrap; color: var(--text-2); }
+.eq-balk { height: 8px; margin-top: 2px; border-radius: var(--r-full); background: var(--line-soft); overflow: hidden; }
+.eq-balk span { display: block; height: 100%; background: var(--blue); }
+.eq-rij--top .eq-balk span { background: var(--amber); }
+
+.eq-voet { margin-top: var(--s-xxl); color: var(--text-3); font-size: 0.875rem; }

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Enquêteresultaten | Star Wars Xperience</title>
+  <meta name="description" content="Doorzoekbare resultaten van de enquête over de Star Wars Xperience, een studieproject van de Hogeschool van Amsterdam.">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#040812">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="enquete.css">
+</head>
+<body>
+  <a class="skip" href="#inhoud">Naar de inhoud</a>
+
+  <div class="page">
+    <header class="eq-kop">
+      <a class="btn" href="index.html">← Stakeholdermap</a>
+      <h1>Enquêteresultaten</h1>
+      <p class="eq-sub" id="eq-stand"></p>
+    </header>
+
+    <main id="inhoud">
+      <form class="eq-zoek" id="eq-zoek" role="search">
+        <label for="eq-vraag">Wat wil je weten?</label>
+        <input id="eq-vraag" type="search" autocomplete="off" placeholder="Bijvoorbeeld: jongens 26 lasergame">
+        <ul class="eq-voorbeelden" id="eq-voorbeelden"></ul>
+        <p class="eq-melding" id="eq-melding" role="status"></p>
+      </form>
+
+      <div class="eq-filters" id="eq-filters"></div>
+
+      <section aria-labelledby="eq-kern-titel">
+        <h2 id="eq-kern-titel"></h2>
+        <p class="eq-let-op" id="eq-let-op" hidden></p>
+        <dl class="eq-tegels" id="eq-tegels"></dl>
+      </section>
+
+      <div class="eq-kaarten" id="eq-kaarten"></div>
+    </main>
+
+    <footer class="eq-voet">
+      <p>Studieproject, geen officieel Star Wars-product. De antwoorden zijn anoniem. Niet iedereen kreeg elke vraag, en de meeste deelnemers komen uit onze eigen omgeving.</p>
+    </footer>
+  </div>
+
+  <script src="enquete-data.js"></script>
+  <script src="enquete.js"></script>
+</body>
+</html>
