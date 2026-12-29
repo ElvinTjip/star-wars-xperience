@@ -90,6 +90,11 @@ window.STAKEHOLDERMAP = {
       id: "prikbord",
       tab: "Prikbord",
       intro: "Alle taken in één overzicht: wat moet nog, waar werken we nu aan en wat is af. Elke taak heeft een eigenaar en een deadline."
+    },
+    {
+      id: "enquete",
+      tab: "Enquête",
+      intro: "Wat mogelijke bezoekers van ons idee vinden. Zoek in gewone woorden of klik de filters aan."
     }
   ],
 

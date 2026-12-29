@@ -1,9 +1,7 @@
 /* Enquêtepagina: gebruikt de kleuren en maten uit styles.css */
-.eq-kop { display: grid; gap: var(--s-sm); justify-items: start; }
-.eq-kop h1 { font-size: 2rem; line-height: 1.1; color: var(--ice); }
 .eq-sub { color: var(--text-2); }
 
-.eq-zoek { display: grid; gap: var(--s-xs); margin-top: var(--s-xl); }
+.eq-zoek { display: grid; gap: var(--s-xs); margin-top: var(--s-md); }
 .eq-zoek label { font-weight: 500; }
 .eq-zoek input {
   width: 100%; min-height: 52px; padding: var(--s-xs) var(--s-md);
@@ -18,7 +16,7 @@
 .eq-groep legend { float: left; width: 7.5rem; padding: 0; color: var(--text-2); font-size: 0.875rem; }
 .tab[aria-pressed="true"] { border-color: var(--ice); background: var(--ice); color: #06101f; }
 
-h2 { font-size: 1.25rem; line-height: 1.25; color: var(--ice); }
+#weergave-enquete h2 { font-size: 1.25rem; line-height: 1.25; color: var(--ice); }
 .eq-let-op { margin-top: var(--s-xs); color: var(--bezig); }
 
 .eq-tegels { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--s-sm); margin: var(--s-md) 0 var(--s-xxl); }

@@ -230,7 +230,7 @@
   }
 
   function bouw() {
-    byId("eq-stand").textContent = rijen.length + " reacties, stand " + stand + ". Zoek in gewone woorden of klik de filters aan.";
+    byId("eq-stand").textContent = rijen.length + " reacties, stand " + stand + ".";
     for (const groep of GROEPEN) {
       const opties = [{ id: "", label: "Alles" }, ...groep.opties];
       byId("eq-filters").append(

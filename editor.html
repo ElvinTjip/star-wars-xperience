@@ -25,6 +25,7 @@
     @keyframes fallback-in { to { opacity: 1; } }
   </style>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="enquete.css">
 </head>
 <body data-modus="editor">
   <canvas class="sky" id="sky" aria-hidden="true"></canvas>
@@ -45,7 +46,6 @@
 
     <div class="switchbar">
       <div class="tabs" id="tabs" role="tablist"></div>
-      <a class="btn" href="enquete.html">Enquêteresultaten</a>
       <p class="switchbar__hint" id="weergave-intro"></p>
     </div>
 
@@ -90,6 +90,27 @@
       </section>
 
       <section class="view" id="weergave-prikbord" role="tabpanel" aria-labelledby="tab-prikbord" hidden></section>
+
+      <section class="view" id="weergave-enquete" role="tabpanel" aria-labelledby="tab-enquete" hidden>
+        <p class="eq-sub" id="eq-stand"></p>
+        <form class="eq-zoek" id="eq-zoek" role="search">
+          <label for="eq-vraag">Wat wil je weten?</label>
+          <input id="eq-vraag" type="search" autocomplete="off" placeholder="Bijvoorbeeld: jongens 26 lasergame">
+          <ul class="eq-voorbeelden" id="eq-voorbeelden"></ul>
+          <p class="eq-melding" id="eq-melding" role="status"></p>
+        </form>
+
+        <div class="eq-filters" id="eq-filters"></div>
+
+        <section aria-labelledby="eq-kern-titel">
+          <h2 id="eq-kern-titel"></h2>
+          <p class="eq-let-op" id="eq-let-op" hidden></p>
+          <dl class="eq-tegels" id="eq-tegels"></dl>
+        </section>
+
+        <div class="eq-kaarten" id="eq-kaarten"></div>
+        <p class="eq-voet">Studieproject, geen officieel Star Wars-product. De antwoorden zijn anoniem. Niet iedereen kreeg elke vraag, en de meeste deelnemers komen uit onze eigen omgeving.</p>
+      </section>
     </main>
 
     <footer class="colophon" id="colophon">
@@ -110,6 +131,8 @@
   <script src="planeten.js"></script>
   <script src="stakeholders.js"></script>
   <script src="voortgang.js"></script>
+  <script src="enquete-data.js"></script>
+  <script src="enquete.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
