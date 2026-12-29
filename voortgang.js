@@ -75,6 +75,33 @@ window.STAKEHOLDERMAP_VOORTGANG = {
           "coen"
         ],
         "bezig": true
+      },
+      {
+        "id": "dagobah-blender",
+        "titel": "Dagobah in Blender",
+        "klaar": true,
+        "beeld": "dagobah",
+        "mensen": [
+          "elvin"
+        ]
+      },
+      {
+        "id": "force-touchdesigner",
+        "titel": "Force-test in TouchDesigner",
+        "klaar": true,
+        "beeld": "lothal",
+        "mensen": [
+          "elvin"
+        ]
+      },
+      {
+        "id": "yoda-voicebot",
+        "titel": "Yoda-voicebot",
+        "klaar": true,
+        "beeld": "naboo",
+        "mensen": [
+          "elvin"
+        ]
       }
     ]
   },
@@ -198,10 +225,9 @@ window.STAKEHOLDERMAP_VOORTGANG = {
     "manen": [
       {
         "id": "mv75evdj8no5u",
-        "titel": "Enqute reddit",
-        "klaar": false,
+        "titel": "Enquête",
+        "klaar": true,
         "beeld": "alderaan",
-        "bezig": true,
         "mensen": [
           "elvin"
         ]
